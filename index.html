@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Svaras | Pure Wellness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #00884b; 
+            --accent: #79d958;  
+            --soft-bg: #ffdec9; 
+            --bg-light: #fdfdfb;
+            --text-dark: #1a1a1a;
+            --text-light: #4a4a4a;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Reveal Animation --- */
+        .reveal { opacity: 0; transform: translateY(20px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- Curved Header --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 800; font-size: 1.4rem; color: var(--primary);
+            text-decoration: none;
+        }
+
+        .menu-btn {
+            background: none; border: none; cursor: pointer; color: var(--primary);
+            padding: 5px; z-index: 1001; transition: transform 0.3s ease;
+        }
+        .menu-btn:hover { transform: scale(1.1); }
+
+        /* --- SIDE NAV WITH LEAF HOVER --- */
+        .side-nav {
+            position: fixed; top: 0; right: -350px; width: 320px; height: 100vh;
+            background: white; z-index: 1002;
+            padding: 120px 40px; display: flex; flex-direction: column;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+        .side-nav.open { right: 0; }
+
+        .nav-item {
+            text-decoration: none; color: var(--text-dark);
+            font-size: 1.5rem; font-weight: 700; margin-bottom: 25px;
+            display: flex; align-items: center; gap: 12px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        /* The Leaf Hover Effect */
+        .nav-item i.leaf-icon {
+            color: var(--accent);
+            opacity: 0;
+            transform: translateX(-15px) rotate(-20deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nav-item:hover { color: var(--primary); transform: translateX(5px); }
+        .nav-item:hover i.leaf-icon {
+            opacity: 1;
+            transform: translateX(0) rotate(0deg);
+        }
+
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.25);
+            opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1001;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- BACKGROUND CURVY GRADIENTS --- */
+        .hero-bg {
+            position: absolute; width: 100%; height: 90vh;
+            top: 0; left: 0; z-index: -1;
+            background: radial-gradient(circle at 80% 20%, rgba(0,136,75,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(121,217,88,0.08) 0%, transparent 50%);
+            border-radius: 0 0 100% 100% / 0 0 15% 15%;
+        }
+
+        /* --- SECTIONS --- */
+        section { padding: 40px 6%; max-width: 1200px; margin: 0 auto; position: relative; }
+        .section-header { margin-bottom: 30px; text-align: center; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--primary); }
+
+        /* HERO */
+        .hero { padding-top: 160px; padding-bottom: 80px; text-align: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 4.2rem); color: var(--primary); line-height: 1.1; margin-bottom: 15px; }
+        .hero p { max-width: 650px; margin: 0 auto; color: var(--text-light); font-size: 1.15rem; }
+
+        /* CATEGORY: HERBAL TEA */
+        .category-tea { padding-bottom: 30px; }
+        .tea-card {
+            background: white; border-radius: 40px; display: grid; grid-template-columns: 1fr 1.2fr;
+            overflow: hidden; border: 1px solid #f2f2f2; box-shadow: 0 15px 45px rgba(0,0,0,0.04);
+        }
+        .tea-img { background: #eee; min-height: 380px; }
+        .tea-img img { width: 100%; height: 100%; object-fit: cover; }
+        .tea-content { padding: 45px; }
+
+        /* CATEGORY: CHIPS */
+        .category-chips { background: rgba(0,136,75,0.03); padding: 70px 6%; border-radius: 60px; margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+        /* CATEGORY: CANDY */
+        .category-candy { padding-top: 20px; }
+        .candy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
+        /* COMMON CARD STYLES */
+        .card {
+            background: white; border-radius: 32px; padding: 22px;
+            border: 1px solid #f0f0f0; transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 15px 35px rgba(0,0,0,0.06); }
+        .card-img { width: 100%; height: 220px; background: #f8f8f8; border-radius: 22px; margin-bottom: 18px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .price { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+        .pill { 
+            background: #f0f7f2; color: var(--primary); 
+            padding: 5px 14px; border-radius: 50px; 
+            font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+        }
+
+        /* --- COMPACT MINIMAL FOOTER --- */
+        .footer-minimal {
+            background: var(--primary); color: white;
+            padding: 35px 6%; border-radius: 45px 45px 0 0;
+            text-align: center; margin-top: 30px;
+        }
+        .footer-minimal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 18px; }
+        .social-flex { display: flex; justify-content: center; gap: 30px; margin-bottom: 15px; }
+        .social-flex a { 
+            color: white; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+            display: flex; align-items: center; gap: 8px; opacity: 0.85; transition: 0.3s;
+        }
+        .social-flex a:hover { opacity: 1; color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .tea-card { grid-template-columns: 1fr; }
+            .hero-bg { height: 70vh; border-radius: 0 0 40% 40% / 0 0 8% 8%; }
+            .hero { padding-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <svg width="28" height="28" viewBox="0 0 100 100">
+                <path d="M50 20 C65 20 75 35 75 55 C75 75 65 90 50 90 C35 90 25 75 25 55 C25 35 35 20 50 20" stroke="#00884b" stroke-width="8" fill="none"/>
+                <rect x="42" y="55" width="16" height="22" fill="#79d958" rx="4" />
+            </svg>
+            svaras
+        </a>
+        <button class="menu-btn" onclick="toggleMenu()"><i data-lucide="menu" size="28"></i></button>
+    </header>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+    
+    <nav class="side-nav" id="sideNav">
+        <a href="#hero" class="nav-item" onclick="toggleMenu()">
+            <i data-lucide="leaf" class="leaf-icon"></i> Home
+        </a>
+        <a href="#tea" class="nav-item" onclick="toggleMenu()">
+            <i data-lucide="leaf" class="leaf-icon"></i> Herbal Tea
+        </a>
+        <a href="#chips" class="nav-item" onclick="toggleMenu()">
+            <i data-lucide="leaf" class="leaf-icon"></i> Chips
+        </a>
+        <a href="#candy" class="nav-item" onclick="toggleMenu()">
+            <i data-lucide="leaf" class="leaf-icon"></i> Candy
+        </a>
+        <a href="#contact" class="nav-item" onclick="toggleMenu()">
+            <i data-lucide="leaf" class="leaf-icon"></i> Contact
+        </a>
+    </nav>
+
+    <div class="hero-bg"></div>
+
+    <section class="hero" id="hero">
+        <h1 class="reveal">Find the way of,<br>Your Health</h1>
+        <p class="reveal">Experience premium wellness with our selection of detox herbal teas and nutrient-rich products.</p>
+    </section>
+
+    <!-- 1. TEA CATEGORY -->
+    <section id="tea" class="category-tea">
+        <div class="section-header reveal">
+            <h2>Herbal Tea</h2>
+        </div>
+        <div class="tea-card reveal">
+            <div class="tea-img">
+                <img src="herbal_tea.jpg" alt="Moringa Tea">
+            </div>
+            <div class="tea-content">
+                <div class="pill">BEST SELLER</div>
+                <h3 style="font-size: 1.9rem; margin-top: 10px;">Moringa Detox  Tea</h3>
+                <div class="price">10₹ Per Sachet</div>
+                <div style="font-size: 0.85rem; padding: 15px; background: #fdfdfd; border: 1px dashed #ddd; border-radius: 18px;">
+                    <b style="color: var(--primary);">INGREDIENTS  : </b>Moringa leaves,Black pepper,Cardamom,Asafoetid,Ginger powder, Rock salt, Citric powder
+                    </div><br>
+               
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px;">
+                    <span class="pill"><i data-lucide="sparkles" size="12"></i> Detox Body</span>
+                    
+                    <span class="pill"><i data-lucide="sprout" size="12"></i> Rich in Nutrients</span>
+                    
+                    <span class="pill"><i data-lucide="shield-check" size="12"></i> Boosts Immunity</span>
+                    
+                    <span class="pill"><i data-lucide="utensils" size="12"></i> Improves Digestion</span>
+                    
+                    <span class="pill"><i data-lucide="activity" size="12"></i> Controls Blood Sugar</span>
+                    
+                    <span class="pill"><i data-lucide="zap" size="12"></i> Increases Energy</span>
+                    
+                    <span class="pill"><i data-lucide="bone" size="12"></i> Anti-inflammatory</span> 
+                    <span class="pill"><i data-lucide="sparkles" size="12"></i> Skin & Hair Care</span> 
+                    
+                    <span class="pill"><i data-lucide="scale" size="12"></i> Supports Weight Loss</span>
+
+                </div>
+                <div style="font-size: 0.85rem; padding: 15px; background: #fdfdfd; border: 1px dashed #ddd; border-radius: 18px;">
+                    <b style="color: var(--primary);">USAGE:</b> Steep one tea bag in 1 cup of warm water for 4–5 minutes, and savor.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CHIPS CATEGORY -->
+    <section id="chips" class="category-chips">
+        <div class="section-header reveal">
+            <h2>Chips</h2>
+        </div>
+        <div class="grid">
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1623934199716-dc35816f6068?auto=format&fit=crop&w=600" alt="Mango Chips"></div>
+                <h3>Mango Chips</h3>
+                <div class="price">₹199</div>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 12px;">Refreshing summer snack packed with Vitamin A.</p>
+                <div class="pill">Appetite Booster</div>
+            </div>
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600" alt="Ginger Chips"></div>
+                <h3>Ginger Chips</h3>
+                <div class="price">₹175</div>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 12px;">The medicinal snack for digestive comfort.</p>
+                <div class="pill">Anti-Nausea</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CANDY CATEGORY -->
+    <section id="candy" class="category-candy">
+        <div class="section-header reveal">
+            <h2>Candy</h2>
+        </div>
+        <div class="candy-grid">
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500" alt="Ginger Amla"></div>
+                <h3>Ginger Amla</h3>
+                <div class="price" style="font-size: 1.3rem;">₹250</div>
+                <p style="font-size: 0.8rem; color: var(--text-light);">Immunity & Cough relief.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500" alt="Sakar Amla"></div>
+                <h3>Sakar Amla</h3>
+                <div class="price" style="font-size: 1.3rem;">₹250</div>
+                <p style="font-size: 0.8rem; color: var(--text-light);">Vitamin C rich classic.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500" alt="Jaggery Amla"></div>
+                <h3>Jaggery Amla</h3>
+                <div class="price" style="font-size: 1.3rem;">₹250</div>
+                <p style="font-size: 0.8rem; color: var(--text-light);">Iron-rich traditional sweet.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500" alt="Dry Amla"></div>
+                <h3>Dry Amla</h3>
+                <div class="price" style="font-size: 1.3rem;">₹250</div>
+                <p style="font-size: 0.8rem; color: var(--text-light);">Diabetic friendly gut health.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINIMAL CONTACT FOOTER -->
+    <footer class="footer-minimal" id="contact">
+        <h3 class="reveal">Connect with Svaras</h3>
+        <div class="social-flex reveal">
+            <a href="https://www.instagram.com/sva_ras_"><i data-lucide="instagram" size="18"></i> Instagram</a>
+            <a href="https://wa.me/917202981777?text=Hi,%20I%20would%20like%20to%20get%20more%20information%20about%20Svaras"><i data-lucide="message-circle" size="18"></i> WhatsApp</a>
+            <a href="mailto:svaras.health@gmail.com"><i data-lucide="mail" size="18"></i> Email</a>
+        </div>
+        <div class="reveal" style="font-size: 0.75rem; opacity: 0.6; margin-top: 15px;">
+            &copy; 2026 Svaras Wellness. 100% Pure, 100% Organic.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu() {
+            document.getElementById('sideNav').classList.toggle('open');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
